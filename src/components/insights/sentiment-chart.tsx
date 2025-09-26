@@ -27,7 +27,7 @@ const chartConfig = {
   },
   negative: {
     label: 'Negative',
-    color: 'hsl(var(--destructive))',
+    color: 'hsl(var(--chart-4))',
   },
   neutral: {
     label: 'Neutral',
