@@ -52,7 +52,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <SidebarHeader>
+      <SidebarHeader className="pt-4">
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <PinkNotesLogo />
@@ -64,7 +64,7 @@ export function AppSidebar() {
                 <SidebarTrigger />
             </div>
         </div>
-        <p className="text-xs text-muted-foreground mt-1 ml-10 group-data-[collapsible=icon]:hidden">
+        <p className="text-xs text-muted-foreground mt-0 ml-10 group-data-[collapsible=icon]:hidden">
             Study.Share.Shine
         </p>
       </SidebarHeader>
