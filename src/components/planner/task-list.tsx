@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useApp } from '@/contexts/app-context';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -8,10 +8,24 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { Task } from '@/lib/types';
 
 export function TaskList() {
   const { tasks, addTask, toggleTask } = useApp();
   const [newTaskContent, setNewTaskContent] = useState('');
+  const [todayTasks, setTodayTasks] = useState<Task[]>([]);
+
+  useEffect(() => {
+    const today = new Date();
+    const filteredTasks = tasks.filter(task => {
+      const taskDate = new Date(task.createdAt);
+      return taskDate.getDate() === today.getDate() &&
+             taskDate.getMonth() === today.getMonth() &&
+             taskDate.getFullYear() === today.getFullYear() &&
+             !task.completed;
+    });
+    setTodayTasks(filteredTasks);
+  }, [tasks]);
 
   const handleAddTask = () => {
     if (newTaskContent.trim()) {
@@ -19,15 +33,6 @@ export function TaskList() {
       setNewTaskContent('');
     }
   };
-
-  const todayTasks = tasks.filter(task => {
-    const today = new Date();
-    const taskDate = new Date(task.createdAt);
-    return taskDate.getDate() === today.getDate() &&
-           taskDate.getMonth() === today.getMonth() &&
-           taskDate.getFullYear() === today.getFullYear() &&
-           !task.completed;
-  });
 
   return (
     <Card>
