@@ -44,7 +44,11 @@ const prompt = ai.definePrompt({
   name: 'sentimentAnalysisPrompt',
   input: {schema: SentimentAnalysisInputSchema},
   output: {schema: SentimentAnalysisOutputSchema},
-  prompt: `You are a sentiment analysis expert. Analyze the sentiment of the following note content and provide a sentiment label, a numerical score, and a detailed analysis.\n\nNote Content: {{{noteContent}}}\n\nRespond in JSON format.`,
+  prompt: `You are a sentiment analysis expert. Analyze the sentiment of the following note content and provide a sentiment label, a numerical score, and a detailed analysis.
+
+Note Content: {{{noteContent}}}
+
+Respond in JSON format.`,
 });
 
 const analyzeNoteSentimentFlow = ai.defineFlow(

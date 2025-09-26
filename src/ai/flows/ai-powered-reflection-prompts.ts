@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
 
   User Context: {{{userContext}}}
 
-  Prompt:`, // Ensuring the prompt is returned as a string
+  Respond in JSON format.`,
 });
 
 const generateReflectionPromptFlow = ai.defineFlow(
