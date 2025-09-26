@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
 import type { ReactNode } from 'react';
 import { createContext, useContext, useState, useCallback } from 'react';
 import { useToast } from "@/hooks/use-toast";
-import type { Note, Task, StudySession } from '@/lib/types';
+import type { Note, Task, StudySession, StudyGoal } from '@/lib/types';
 import { initialNotes, initialTasks } from '@/lib/data';
 import { analyzeNoteSentiment } from '@/ai/flows/sentiment-analysis-for-notes';
 import { generateReflectionPrompt } from '@/ai/flows/ai-powered-reflection-prompts';
@@ -12,10 +12,14 @@ interface AppContextType {
   notes: Note[];
   tasks: Task[];
   studySessions: StudySession[];
+  studyGoals: StudyGoal[];
   addNote: (content: string, tags: string[]) => Promise<void>;
   addTask: (content: string) => void;
   toggleTask: (id: string) => void;
   addStudySession: (session: Omit<StudySession, 'id' | 'startTime' | 'completed'>) => void;
+  addStudyGoal: (title: string) => void;
+  toggleStudyGoal: (id: string) => void;
+  removeStudyGoal: (id: string) => void;
   getReflectionPrompt: () => Promise<string>;
   loading: {
     addNote: boolean;
@@ -29,6 +33,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
   const [notes, setNotes] = useState<Note[]>(initialNotes);
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [studySessions, setStudySessions] = useState<StudySession[]>([]);
+  const [studyGoals, setStudyGoals] = useState<StudyGoal[]>([]);
   const [loading, setLoading] = useState({
     addNote: false,
     getReflectionPrompt: false,
@@ -87,6 +92,27 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
     setStudySessions(prev => [newSession, ...prev]);
   }, []);
 
+  const addStudyGoal = useCallback((title: string) => {
+    const newGoal: StudyGoal = {
+        id: `goal-${Date.now()}`,
+        title,
+        completed: false,
+    };
+    setStudyGoals(prev => [newGoal, ...prev]);
+  }, []);
+
+  const toggleStudyGoal = useCallback((id: string) => {
+    setStudyGoals(prev =>
+      prev.map(goal =>
+        goal.id === id ? { ...goal, completed: !goal.completed } : goal
+      )
+    );
+  }, []);
+
+  const removeStudyGoal = useCallback((id: string) => {
+    setStudyGoals(prev => prev.filter(goal => goal.id !== id));
+  }, []);
+
   const getReflectionPrompt = useCallback(async () => {
     setLoading(prev => ({ ...prev, getReflectionPrompt: true }));
     try {
@@ -110,7 +136,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
   }, [notes, toast]);
 
   return (
-    <AppContext.Provider value={{ notes, tasks, studySessions, addNote, addTask, toggleTask, addStudySession, getReflectionPrompt, loading }}>
+    <AppContext.Provider value={{ notes, tasks, studySessions, studyGoals, addNote, addTask, toggleTask, addStudySession, addStudyGoal, toggleStudyGoal, removeStudyGoal, getReflectionPrompt, loading }}>
       {children}
     </AppContext.Provider>
   );

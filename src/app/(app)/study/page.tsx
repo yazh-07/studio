@@ -7,6 +7,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { BrainCircuit, Clock, CheckCircle, Target } from 'lucide-react';
 import { format } from 'date-fns';
+import { StudyTimer } from '@/components/study/study-timer';
+import { GoalTracker } from '@/components/study/goal-tracker';
 
 export default function StudyPage() {
     const { notes, studySessions } = useApp();
@@ -34,6 +36,7 @@ export default function StudyPage() {
             <CardContent>
                 {activeSession ? (
                     <div className="space-y-4">
+                        <StudyTimer duration={activeSession.duration} />
                         <div>
                             <h3 className="font-semibold flex items-center gap-2"><Target className="w-4 h-4" /> Goal</h3>
                             <p className="text-muted-foreground pl-6">{activeSession.goal}</p>
@@ -78,6 +81,7 @@ export default function StudyPage() {
             </CardContent>
         </Card>
       </div>
+      <GoalTracker />
     </div>
   );
 }

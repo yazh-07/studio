@@ -23,3 +23,9 @@ export type StudySession = {
   startTime: Date;
   completed: boolean;
 };
+
+export type StudyGoal = {
+  id: string;
+  title: string;
+  completed: boolean;
+};
