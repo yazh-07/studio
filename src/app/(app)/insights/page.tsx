@@ -2,6 +2,7 @@
 
 import { SentimentChart } from '@/components/insights/sentiment-chart';
 import { ProductivityOverview } from '@/components/insights/productivity-overview';
+import { EmotionsBarGraph } from '@/components/insights/emotions-bar-graph';
 
 export default function InsightsPage() {
   return (
@@ -10,6 +11,9 @@ export default function InsightsPage() {
         <div className="grid gap-6 lg:grid-cols-2">
             <SentimentChart />
             <ProductivityOverview />
+        </div>
+        <div>
+          <EmotionsBarGraph />
         </div>
     </div>
   );
