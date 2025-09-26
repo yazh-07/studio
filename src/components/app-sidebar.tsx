@@ -17,12 +17,14 @@ import {
   BarChart2,
   Settings,
   Book,
+  BrainCircuit,
 } from 'lucide-react';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/notes', label: 'Notes', icon: FileText },
   { href: '/planner', label: 'Planner', icon: ListTodo },
+  { href: '/study', label: 'Study Mode', icon: BrainCircuit },
   { href: '/insights', label: 'Insights', icon: BarChart2 },
 ];
 

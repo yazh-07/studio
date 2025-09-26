@@ -14,3 +14,12 @@ export type Task = {
   content: string;
   completed: boolean;
 };
+
+export type StudySession = {
+  id: string;
+  goal: string;
+  noteIds: string[];
+  duration: number; // in minutes
+  startTime: Date;
+  completed: boolean;
+};

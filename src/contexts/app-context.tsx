@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { createContext, useContext, useState, useCallback } from 'react';
 import { useToast } from "@/hooks/use-toast";
-import type { Note, Task } from '@/lib/types';
+import type { Note, Task, StudySession } from '@/lib/types';
 import { initialNotes, initialTasks } from '@/lib/data';
 import { analyzeNoteSentiment } from '@/ai/flows/sentiment-analysis-for-notes';
 import { generateReflectionPrompt } from '@/ai/flows/ai-powered-reflection-prompts';
@@ -11,9 +11,11 @@ import { generateReflectionPrompt } from '@/ai/flows/ai-powered-reflection-promp
 interface AppContextType {
   notes: Note[];
   tasks: Task[];
+  studySessions: StudySession[];
   addNote: (content: string, tags: string[]) => Promise<void>;
   addTask: (content: string) => void;
   toggleTask: (id: string) => void;
+  addStudySession: (session: Omit<StudySession, 'id' | 'startTime' | 'completed'>) => void;
   getReflectionPrompt: () => Promise<string>;
   loading: {
     addNote: boolean;
@@ -26,6 +28,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppContextProvider({ children }: { children: ReactNode }) {
   const [notes, setNotes] = useState<Note[]>(initialNotes);
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [studySessions, setStudySessions] = useState<StudySession[]>([]);
   const [loading, setLoading] = useState({
     addNote: false,
     getReflectionPrompt: false,
@@ -73,6 +76,16 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
       )
     );
   }, []);
+  
+  const addStudySession = useCallback((session: Omit<StudySession, 'id' | 'startTime' | 'completed'>) => {
+    const newSession: StudySession = {
+        ...session,
+        id: `session-${Date.now()}`,
+        startTime: new Date(),
+        completed: false,
+    };
+    setStudySessions(prev => [newSession, ...prev]);
+  }, []);
 
   const getReflectionPrompt = useCallback(async () => {
     setLoading(prev => ({ ...prev, getReflectionPrompt: true }));
@@ -97,7 +110,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
   }, [notes, toast]);
 
   return (
-    <AppContext.Provider value={{ notes, tasks, addNote, addTask, toggleTask, getReflectionPrompt, loading }}>
+    <AppContext.Provider value={{ notes, tasks, studySessions, addNote, addTask, toggleTask, addStudySession, getReflectionPrompt, loading }}>
       {children}
     </AppContext.Provider>
   );
