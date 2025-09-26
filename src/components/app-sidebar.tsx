@@ -64,9 +64,6 @@ export function AppSidebar() {
                 <SidebarTrigger />
             </div>
         </div>
-        <p className="text-xs text-muted-foreground mt-0 ml-10 group-data-[collapsible=icon]:hidden">
-            Study.Share.Shine
-        </p>
       </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
