@@ -18,6 +18,7 @@ import {
   BarChart2,
   Settings,
   BrainCircuit,
+  Bot
 } from 'lucide-react';
 
 const menuItems = [
@@ -25,6 +26,7 @@ const menuItems = [
   { href: '/notes', label: 'Notes', icon: FileText },
   { href: '/planner', label: 'Planner', icon: ListTodo },
   { href: '/study', label: 'Study Mode', icon: BrainCircuit },
+  { href: '/pink-ai', label: 'PinkAI', icon: Bot },
   { href: '/insights', label: 'Insights', icon: BarChart2 },
 ];
 
