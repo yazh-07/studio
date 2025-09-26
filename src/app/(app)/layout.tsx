@@ -19,17 +19,17 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <AppSidebar />
           </Sidebar>
           <div className="flex flex-col h-screen group-data-[state=expanded]/sidebar-wrapper:md:pl-[var(--sidebar-width)] md:pl-[var(--sidebar-width-icon)] transition-[padding-left] duration-200">
-            <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b bg-primary/90 px-4 text-primary-foreground backdrop-blur-sm md:px-6">
+            <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b bg-transparent px-4 backdrop-blur-sm md:px-6">
               <div className="flex items-center gap-2">
                 <div className="md:hidden">
-                  <SidebarTrigger className="text-primary-foreground" />
+                  <SidebarTrigger className="text-foreground" />
                 </div>
               </div>
               <div className="absolute left-1/2 -translate-x-1/2">
-                <span className="text-xl font-semibold">PinkNotes</span>
+                <span className="text-xl font-semibold text-primary">PinkNotes</span>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/80">
+                <Button variant="ghost" size="icon" className="rounded-full text-foreground hover:bg-accent hover:text-accent-foreground">
                   <Bell className="h-5 w-5" />
                   <span className="sr-only">Notifications</span>
                 </Button>
