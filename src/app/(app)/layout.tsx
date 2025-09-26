@@ -18,7 +18,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <Sidebar collapsible="icon">
             <AppSidebar />
           </Sidebar>
-          <div className="flex flex-col h-screen md:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:md:pl-[var(--sidebar-width)] transition-[padding-left] duration-200">
+          <div className="flex flex-col h-screen group-data-[state=expanded]/sidebar-wrapper:md:pl-[var(--sidebar-width)] md:pl-[var(--sidebar-width-icon)] transition-[padding-left] duration-200">
             <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b bg-primary/90 px-4 text-primary-foreground backdrop-blur-sm md:px-6">
               <div className="flex items-center gap-2">
                 <div className="md:hidden">
