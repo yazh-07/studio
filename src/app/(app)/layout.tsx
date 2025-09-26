@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { Button } from '@/components/ui/button';
-import { Bell } from 'lucide-react';
+import { Bell, User } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const PinkNotesLogo = () => (
@@ -50,8 +50,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   <span className="sr-only">Notifications</span>
                 </Button>
                 <Avatar className="h-9 w-9">
-                  <AvatarImage src="https://picsum.photos/seed/1/40/40" alt="User" data-ai-hint="person avatar" />
-                  <AvatarFallback>MJ</AvatarFallback>
+                  <AvatarFallback className="bg-white">
+                    <User className="h-5 w-5 text-primary" />
+                  </AvatarFallback>
                 </Avatar>
               </div>
             </header>
