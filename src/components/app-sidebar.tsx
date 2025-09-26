@@ -15,7 +15,6 @@ import {
   LayoutDashboard,
   FileText,
   ListTodo,
-  BarChart2,
   Settings,
   BrainCircuit,
   Bot,
@@ -29,7 +28,6 @@ const menuItems = [
   { href: '/study', label: 'Study Mode', icon: BrainCircuit },
   { href: '/reminders', label: 'Reminders', icon: Bell },
   { href: '/pink-ai', label: 'PinkAI', icon: Bot },
-  { href: '/insights', label: 'Insights', icon: BarChart2 },
 ];
 
 const PinkNotesLogo = () => (

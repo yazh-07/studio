@@ -3,12 +3,18 @@
 import { useApp } from '@/contexts/app-context';
 import { NoteCard } from '@/components/notes/note-card';
 import { NewNoteDialog } from '@/components/notes/new-note-dialog';
+import { SentimentChart } from '@/components/insights/sentiment-chart';
+import { EmotionsBarGraph } from '@/components/insights/emotions-bar-graph';
 
 export default function NotesPage() {
   const { notes } = useApp();
 
   return (
     <div className="space-y-6">
+       <div className="grid gap-6 lg:grid-cols-2 mb-6">
+          <SentimentChart />
+          <EmotionsBarGraph />
+        </div>
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold">My Notes</h1>
         <NewNoteDialog />

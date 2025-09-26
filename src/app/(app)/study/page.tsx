@@ -9,6 +9,7 @@ import { BrainCircuit, Clock, CheckCircle, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { StudyTimer } from '@/components/study/study-timer';
 import { GoalTracker } from '@/components/study/goal-tracker';
+import { ProductivityOverview } from '@/components/insights/productivity-overview';
 
 export default function StudyPage() {
     const { notes, studySessions } = useApp();
@@ -81,7 +82,10 @@ export default function StudyPage() {
             </CardContent>
         </Card>
       </div>
-      <GoalTracker />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <GoalTracker />
+        <ProductivityOverview />
+      </div>
     </div>
   );
 }
