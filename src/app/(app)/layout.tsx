@@ -33,7 +33,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 <AvatarFallback>MJ</AvatarFallback>
               </Avatar>
             </header>
-            <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
+            <main className="flex-1 p-4 md:p-6 lg:p-8 max-h-[calc(100vh-4rem)] overflow-y-auto">{children}</main>
           </div>
         </div>
       </SidebarProvider>
