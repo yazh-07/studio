@@ -18,8 +18,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <Sidebar collapsible="icon">
             <AppSidebar />
           </Sidebar>
-          <div className="flex flex-col md:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:md:pl-[var(--sidebar-width)] transition-[padding-left] duration-200 min-h-screen">
-            <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+          <div className="flex flex-col md:pl-[var(--sidebar-width-icon)] group-data-[state=expanded]/sidebar-wrapper:md:pl-[var(--sidebar-width)] transition-[padding-left] duration-200">
+            <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
               <div className="md:hidden">
                 <SidebarTrigger />
               </div>
@@ -33,7 +33,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 <AvatarFallback>MJ</AvatarFallback>
               </Avatar>
             </header>
-            <main className="flex-1 p-4 md:p-6 lg:p-8 max-h-[calc(100vh-4rem)] overflow-y-auto">{children}</main>
+            <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">{children}</main>
           </div>
         </div>
       </SidebarProvider>
