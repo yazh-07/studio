@@ -9,13 +9,17 @@ import { BrainCircuit, Clock, CheckCircle, Target } from 'lucide-react';
 import { format } from 'date-fns';
 import { StudyTimer } from '@/components/study/study-timer';
 import { GoalTracker } from '@/components/study/goal-tracker';
-import { ProductivityOverview } from '@/components/insights/productivity-overview';
+import { StudyAssistant } from '@/components/study/study-assistant';
 
 export default function StudyPage() {
     const { notes, studySessions } = useApp();
     const activeSession = studySessions.length > 0 ? studySessions[0] : null;
 
     const getNoteById = (id: string) => notes.find(note => note.id === id);
+
+    const activeSessionNotes = activeSession
+    ? activeSession.noteIds.map(getNoteById).filter((note): note is NonNullable<typeof note> => note !== undefined)
+    : [];
 
   return (
     <div className="space-y-6">
@@ -84,7 +88,7 @@ export default function StudyPage() {
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <GoalTracker />
-        <ProductivityOverview />
+        <StudyAssistant notes={activeSessionNotes} />
       </div>
     </div>
   );
