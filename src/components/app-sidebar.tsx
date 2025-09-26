@@ -7,6 +7,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -36,7 +37,12 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Book className="w-6 h-6 text-primary" />
-          <span className="text-lg font-semibold">PinkNotes</span>
+          <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
+            PinkNotes
+          </span>
+        </div>
+        <div className="hidden md:block">
+          <SidebarTrigger />
         </div>
       </SidebarHeader>
       <SidebarContent className="p-2">
