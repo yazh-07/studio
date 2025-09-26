@@ -29,3 +29,11 @@ export type StudyGoal = {
   title: string;
   completed: boolean;
 };
+
+export type Reminder = {
+    id: string;
+    originalText: string;
+    motivationalText: string;
+    reminderAt: Date;
+    triggered: boolean;
+};

@@ -1,18 +1,20 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { useToast } from "@/hooks/use-toast";
-import type { Note, Task, StudySession, StudyGoal } from '@/lib/types';
+import type { Note, Task, StudySession, StudyGoal, Reminder } from '@/lib/types';
 import { initialNotes, initialTasks } from '@/lib/data';
 import { analyzeNoteSentiment } from '@/ai/flows/sentiment-analysis-for-notes';
 import { generateReflectionPrompt } from '@/ai/flows/ai-powered-reflection-prompts';
+import { generateMotivationalReminder } from '@/ai/flows/generate-reminder';
 
 interface AppContextType {
   notes: Note[];
   tasks: Task[];
   studySessions: StudySession[];
   studyGoals: StudyGoal[];
+  reminders: Reminder[];
   addNote: (content: string, tags: string[]) => Promise<void>;
   addTask: (content: string) => void;
   toggleTask: (id: string) => void;
@@ -21,9 +23,11 @@ interface AppContextType {
   toggleStudyGoal: (id: string) => void;
   removeStudyGoal: (id: string) => void;
   getReflectionPrompt: () => Promise<string>;
+  addReminder: (content: string, reminderAt: Date) => Promise<void>;
   loading: {
     addNote: boolean;
     getReflectionPrompt: boolean;
+    addReminder: boolean;
   };
 }
 
@@ -34,11 +38,30 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
   const [studySessions, setStudySessions] = useState<StudySession[]>([]);
   const [studyGoals, setStudyGoals] = useState<StudyGoal[]>([]);
+  const [reminders, setReminders] = useState<Reminder[]>([]);
   const [loading, setLoading] = useState({
     addNote: false,
     getReflectionPrompt: false,
+    addReminder: false,
   });
   const { toast } = useToast();
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date();
+      reminders.forEach(reminder => {
+        if (!reminder.triggered && now >= reminder.reminderAt) {
+          toast({
+            title: "🔔 Reminder!",
+            description: reminder.motivationalText,
+          });
+          setReminders(prev => prev.map(r => r.id === reminder.id ? { ...r, triggered: true } : r));
+        }
+      });
+    }, 1000); // Check every second
+
+    return () => clearInterval(interval);
+  }, [reminders, toast]);
 
   const addNote = useCallback(async (content: string, tags: string[]) => {
     setLoading(prev => ({ ...prev, addNote: true }));
@@ -135,8 +158,32 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
     }
   }, [notes, toast]);
 
+  const addReminder = useCallback(async (content: string, reminderAt: Date) => {
+    setLoading(prev => ({ ...prev, addReminder: true }));
+    try {
+      const { motivationalText } = await generateMotivationalReminder({ reminderText: content });
+      const newReminder: Reminder = {
+        id: `reminder-${Date.now()}`,
+        originalText: content,
+        motivationalText,
+        reminderAt,
+        triggered: false,
+      };
+      setReminders(prev => [...prev, newReminder].sort((a,b) => a.reminderAt.getTime() - b.reminderAt.getTime()));
+    } catch (error) {
+       console.error("Failed to add reminder:", error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Could not create the reminder. Please try again.",
+      });
+    } finally {
+        setLoading(prev => ({ ...prev, addReminder: false }));
+    }
+  }, [toast]);
+
   return (
-    <AppContext.Provider value={{ notes, tasks, studySessions, studyGoals, addNote, addTask, toggleTask, addStudySession, addStudyGoal, toggleStudyGoal, removeStudyGoal, getReflectionPrompt, loading }}>
+    <AppContext.Provider value={{ notes, tasks, studySessions, studyGoals, reminders, addNote, addTask, toggleTask, addStudySession, addStudyGoal, toggleStudyGoal, removeStudyGoal, getReflectionPrompt, addReminder, loading }}>
       {children}
     </AppContext.Provider>
   );
