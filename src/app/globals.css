@@ -40,17 +40,17 @@
   }
   .dark {
     --background: 0 0% 0%; /* Deep Black */
-    --foreground: 330 100% 71%; /* Vibrant Pink */
+    --foreground: 0 0% 98%; /* White */
     --card: 0 0% 5%;
-    --card-foreground: 330 100% 71%;
+    --card-foreground: 0 0% 98%;
     --popover: 0 0% 5%;
-    --popover-foreground: 330 100% 71%;
+    --popover-foreground: 0 0% 98%;
     --primary: 330 100% 71%; /* Vibrant Pink */
     --primary-foreground: 0 0% 0%; /* Black for contrast on pink buttons */
     --secondary: 330 100% 10%; /* Darker pink/purple shade */
     --secondary-foreground: 330 100% 80%; /* Lighter pink */
     --muted: 330 100% 10%;
-    --muted-foreground: 330 100% 60%;
+    --muted-foreground: 330 100% 70%; /* Muted Pink */
     --accent: 330 100% 71%; /* Vibrant Pink */
     --accent-foreground: 0 0% 0%; /* Black for contrast on pink elements */
     --destructive: 0 62.8% 30.6%;
@@ -64,11 +64,11 @@
     --chart-4: 328 100% 54%; /* Deep Pink */
     --chart-5: 330 100% 80%; /* Another shade of Pink */
     --sidebar-background: 0 0% 0%;
-    --sidebar-foreground: 330 100% 71%;
+    --sidebar-foreground: 330 100% 85%; /* Lighter Pink */
     --sidebar-primary: 330 100% 71%;
     --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 330 100% 10%;
-    --sidebar-accent-foreground: 330 100% 80%;
+    --sidebar-accent-foreground: 0 0% 98%; /* White */
     --sidebar-border: 330 100% 20%;
     --sidebar-ring: 330 100% 71%;
   }
