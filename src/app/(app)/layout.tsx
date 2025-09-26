@@ -3,6 +3,7 @@ import { AppProvider } from '@/contexts/app-provider';
 import {
   SidebarProvider,
   Sidebar,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/app-sidebar';
 import { Button } from '@/components/ui/button';
