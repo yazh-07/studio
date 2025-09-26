@@ -53,20 +53,20 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader>
-        <div>
-          <div className="flex items-center gap-2">
-            <PinkNotesLogo />
-            <span className="text-xl font-semibold group-data-[collapsible=icon]:hidden">
-              PinkNotes
-            </span>
-          </div>
-           <p className="text-xs text-muted-foreground mt-1 ml-10 group-data-[collapsible=icon]:hidden">
-              Study.Share.Shine
-            </p>
+        <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+                <PinkNotesLogo />
+                <span className="text-xl font-semibold group-data-[collapsible=icon]:hidden">
+                PinkNotes
+                </span>
+            </div>
+            <div className="hidden md:block">
+                <SidebarTrigger />
+            </div>
         </div>
-        <div className="hidden md:block">
-          <SidebarTrigger />
-        </div>
+        <p className="text-xs text-muted-foreground mt-1 ml-10 group-data-[collapsible=icon]:hidden">
+            Study.Share.Shine
+        </p>
       </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
