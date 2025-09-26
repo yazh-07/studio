@@ -34,7 +34,7 @@ const PinkNotesLogo = () => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 28 28"
-      className="w-6 h-6"
+      className="w-8 h-8"
     >
       <path
         fill="#FFFFFF"
@@ -53,11 +53,16 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <PinkNotesLogo />
-          <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
-            PinkNotes
-          </span>
+        <div>
+          <div className="flex items-center gap-2">
+            <PinkNotesLogo />
+            <span className="text-xl font-semibold group-data-[collapsible=icon]:hidden">
+              PinkNotes
+            </span>
+          </div>
+           <p className="text-xs text-muted-foreground mt-1 ml-10 group-data-[collapsible=icon]:hidden">
+              Study.Share.Shine
+            </p>
         </div>
         <div className="hidden md:block">
           <SidebarTrigger />
