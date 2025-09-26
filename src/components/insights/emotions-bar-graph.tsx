@@ -39,9 +39,9 @@ export function EmotionsBarGraph() {
 
   const emotionCounts = notes.reduce(
     (acc, note) => {
-      const sentiment = note.sentiment?.sentiment.toLowerCase() || 'neutral';
+      const sentiment = note.sentiment?.sentiment?.toLowerCase() || 'neutral';
       if (sentiment in acc) {
-        acc[sentiment]++;
+        acc[sentiment as keyof typeof acc]++;
       }
       return acc;
     },
